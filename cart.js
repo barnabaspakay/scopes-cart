@@ -9,48 +9,52 @@ const DISCOUNT_CODES = {
   SAVE20: 0.20,
 };
 
-const TAX_RATE = 0.2;
+// ─────────────────────────────────────────────
+// SEGMENT 1: Global vs Local
+// ─────────────────────────────────────────────
+// Try declaring a variable called totalPrice here (globally).
+// Then write calculateTotal(items) — also declare totalPrice inside it.
+// Which one does the function see? What happens if you log totalPrice outside?
+
+function calculateTotal(items) {
+  // your code here
+}
+
+// ─────────────────────────────────────────────
+// SEGMENT 2: Function Decomposition
+// ─────────────────────────────────────────────
+// Break calculateTotal into small, focused helpers:
+//   getItemTotal(price, qty)       -> returns price * qty
+//   applyTax(amount)               -> returns amount with 20% tax added
+//   applyDiscount(amount, code)    -> returns discounted amount (or original if no match)
+//   formatPrice(amount)            -> returns a string like "$12.50"
+// Then rewrite calculateTotal to call these helpers.
 
 function getItemTotal(price, qty) {
-  return price * qty;
+  // your code here
 }
 
 function applyTax(amount) {
-  return amount + amount * TAX_RATE;
+  // your code here
 }
 
 function applyDiscount(amount, code) {
-  const rate = DISCOUNT_CODES[code];
-  if (rate) {
-    return amount - amount * rate;
-  }
-  return amount;
+  // your code here
 }
 
 function formatPrice(amount) {
-  return "$" + amount.toFixed(2);
+  // your code here
 }
 
-function calculateTotal(items, discountCode) {
-  let subtotal = 0;
+// ─────────────────────────────────────────────
+// SEGMENT 3: Block Scope
+// ─────────────────────────────────────────────
+// Inside your for loop, change `let i` to `var i`.
+// Add console.log(i) after the loop ends -- what do you see?
+// Switch back to `let i`. What changes?
+//
+// Declare TAX_RATE as `const`. Try reassigning it on the line below.
+// What error do you get?
+let TAX_RATE = 0.2;
 
-  for (let i = 0; i < items.length; i++) {
-    const lineTotal = getItemTotal(items[i].price, items[i].qty);
-    subtotal += lineTotal;
-    console.log("  " + items[i].name + ": " + formatPrice(lineTotal));
-  }
-
-  console.log("Subtotal: " + formatPrice(subtotal));
-
-  let total = applyDiscount(subtotal, discountCode);
-  if (discountCode && DISCOUNT_CODES[discountCode]) {
-    console.log("After discount (" + discountCode + "): " + formatPrice(total));
-  }
-
-  total = applyTax(total);
-  console.log("Total (with tax): " + formatPrice(total));
-  return total;
-}
-
-console.log("=== Shopping Cart ===");
-calculateTotal(cartItems, "SAVE10");
+calculateTotal(cartItems);
