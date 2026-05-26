@@ -9,42 +9,47 @@ const DISCOUNT_CODES = {
   SAVE20: 0.20,
 };
 
-// totalPrice lives inside calculateTotal — not in global scope
-function calculateTotal(items) {
-  let totalPrice = 0;
-
-  for (var i = 0; i < items.length; i++) {
-    totalPrice += items[i].price * items[i].qty;
-  }
-
-  console.log("Total: $" + totalPrice.toFixed(2));
-  return totalPrice;
-}
-
-// ─────────────────────────────────────────────
-// SEGMENT 2: Function Decomposition
-// ─────────────────────────────────────────────
-// Break calculateTotal into small, focused helpers:
-//   getItemTotal(price, qty)       -> returns price * qty
-//   applyTax(amount)               -> returns amount with 20% tax added
-//   applyDiscount(amount, code)    -> returns discounted amount (or original if no match)
-//   formatPrice(amount)            -> returns a string like "$12.50"
-// Then rewrite calculateTotal to call these helpers.
+let TAX_RATE = 0.2;
 
 function getItemTotal(price, qty) {
-  // your code here
+  return price * qty;
 }
 
 function applyTax(amount) {
-  // your code here
+  return amount + amount * TAX_RATE;
 }
 
 function applyDiscount(amount, code) {
-  // your code here
+  const rate = DISCOUNT_CODES[code];
+  if (rate) {
+    return amount - amount * rate;
+  }
+  return amount;
 }
 
 function formatPrice(amount) {
-  // your code here
+  return "$" + amount.toFixed(2);
+}
+
+function calculateTotal(items, discountCode) {
+  let subtotal = 0;
+
+  for (var i = 0; i < items.length; i++) {
+    const lineTotal = getItemTotal(items[i].price, items[i].qty);
+    subtotal += lineTotal;
+    console.log("  " + items[i].name + ": " + formatPrice(lineTotal));
+  }
+
+  console.log("Subtotal: " + formatPrice(subtotal));
+
+  let total = applyDiscount(subtotal, discountCode);
+  if (discountCode && DISCOUNT_CODES[discountCode]) {
+    console.log("After discount (" + discountCode + "): " + formatPrice(total));
+  }
+
+  total = applyTax(total);
+  console.log("Total (with tax): " + formatPrice(total));
+  return total;
 }
 
 // ─────────────────────────────────────────────
@@ -54,8 +59,8 @@ function formatPrice(amount) {
 // Add console.log(i) after the loop ends -- what do you see?
 // Switch back to `let i`. What changes?
 //
-// Declare TAX_RATE as `const`. Try reassigning it on the line below.
+// Change TAX_RATE from `let` to `const`. Try reassigning it on the line below.
 // What error do you get?
-let TAX_RATE = 0.2;
 
-calculateTotal(cartItems);
+console.log("=== Shopping Cart ===");
+calculateTotal(cartItems, "SAVE10");
