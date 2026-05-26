@@ -9,15 +9,16 @@ const DISCOUNT_CODES = {
   SAVE20: 0.20,
 };
 
-// ─────────────────────────────────────────────
-// SEGMENT 1: Global vs Local
-// ─────────────────────────────────────────────
-// Try declaring a variable called totalPrice here (globally).
-// Then write calculateTotal(items) — also declare totalPrice inside it.
-// Which one does the function see? What happens if you log totalPrice outside?
-
+// totalPrice lives inside calculateTotal — not in global scope
 function calculateTotal(items) {
-  // your code here
+  let totalPrice = 0;
+
+  for (var i = 0; i < items.length; i++) {
+    totalPrice += items[i].price * items[i].qty;
+  }
+
+  console.log("Total: $" + totalPrice.toFixed(2));
+  return totalPrice;
 }
 
 // ─────────────────────────────────────────────
